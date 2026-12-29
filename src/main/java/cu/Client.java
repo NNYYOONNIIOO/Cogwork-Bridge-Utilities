@@ -86,16 +86,13 @@ public class Client {
             mc.ingameGUI.drawCenteredString(mc.fontRenderer,label,center,y,0xFBDC7D);
             if(editable)mc.ingameGUI.drawCenteredString(mc.fontRenderer,I18n.format(action),center,y+12,0xFFFFFF);
         }
-        if(!(t instanceof Storage)||mc.player.inventory.armorInventory.get(3).getItem()!=AllItems.GOGGLES)return;
+        // Cogwork Bridge already displays tank contents through the fluid capability.
+        if(state.getBlock()!=CU.blocks.get("void_battery") || !(t instanceof Storage)
+                || mc.player.inventory.armorInventory.get(3).getItem()!=AllItems.GOGGLES)return;
         Channels.Channel c=((Storage)t).channel();
         java.util.List<String> lines=new java.util.ArrayList<>();
-        if(state.getBlock() instanceof Device.Tank){
-            FluidStack fluid=c.tank.getFluid();
-            lines.add((fluid==null?"":fluid.getLocalizedName()+" ")+c.tank.getFluidAmount()+" / "+c.tank.getCapacity()+" mB");
-        }else if(!(state.getBlock() instanceof Device.Chest)){
-            lines.add(I18n.format(CU.ID+".tooltip.void_battery.header"));
-            lines.add(I18n.format(CU.ID+".tooltip.void_battery.energy")+": "+c.cell.getEnergyStored()+" / 32000 FE");
-        }
+        lines.add(I18n.format(CU.ID+".tooltip.void_battery.header"));
+        lines.add(I18n.format(CU.ID+".tooltip.void_battery.energy")+": "+c.cell.getEnergyStored()+" / 32000 FE");
         com.cogwork.cogworkbridge.client.CreateOverlayTooltip.draw(lines,e.getResolution(),center+16,
                 e.getResolution().getScaledHeight()/2+16,ItemStack.EMPTY);
     }
