@@ -1,4 +1,4 @@
-itemGroup.cogwork_bridge_utilities.base=机械动力：实用物品
+itemGroup.cogwork_bridge_utilities.base=Cogwork Bridge Utilities
 tile.cogwork_bridge_utilities.gearcube.name=六轴齿轮箱
 tile.cogwork_bridge_utilities.lshaped_gearbox.name=L形齿轮箱
 tile.cogwork_bridge_utilities.void_motor.name=虚空马达

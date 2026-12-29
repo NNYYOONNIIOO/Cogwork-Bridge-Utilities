@@ -23,7 +23,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import java.util.*;
 import static java.util.Collections.*;
 
-@Mod(modid=CU.ID,name="Create Utilities",version="0.1.0",dependencies="required-after:cogworkbridge;required-after:farmers_future_delight@[1.6.0,)",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid=CU.ID,name="Cogwork Bridge Utilities",version="0.1.0",dependencies="required-after:cogworkbridge;required-after:farmers_future_delight@[1.6.0,)",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid=CU.ID)
 public class CU {
     static final String ID="cogwork_bridge_utilities";

@@ -1,4 +1,4 @@
-itemGroup.cogwork_bridge_utilities.base=Create Utilities
+itemGroup.cogwork_bridge_utilities.base=Cogwork Bridge Utilities
 tile.cogwork_bridge_utilities.gearcube.name=Cubo de Transmissão com 6 Eixos
 tile.cogwork_bridge_utilities.lshaped_gearbox.name=Caixa de Transmissão em L
 tile.cogwork_bridge_utilities.void_motor.name=Motor do Vazio

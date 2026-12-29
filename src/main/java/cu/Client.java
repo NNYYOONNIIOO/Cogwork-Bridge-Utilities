@@ -43,7 +43,7 @@ public class Client {
         ClientRegistry.bindTileEntitySpecialRenderer(Gear.Transmitter.class,new Rotary<Gear.Transmitter>());
     }
     static IBakedModel part(String name){
-        IModel m=ModelLoaderRegistry.getModelOrLogError(CU.id("block/"+name),"Create Utilities: "+name);
+        IModel m=ModelLoaderRegistry.getModelOrLogError(CU.id("block/"+name),"Cogwork Bridge Utilities: "+name);
         return m.bake(m.getDefaultState(),DefaultVertexFormats.BLOCK,ModelLoader.defaultTextureGetter());
     }
     @SubscribeEvent public static void bake(ModelBakeEvent e){lid=part("void_chest/lid");dial=part("void_battery/dial");}
@@ -59,26 +59,45 @@ public class Client {
             fontRenderer.drawString(I18n.format("container.inventory"),8,78,0x404040);
         }
     }
-    @SubscribeEvent public static void hover(RenderGameOverlayEvent.Text e){
-        if(mc().currentScreen!=null)return;
-        RayTraceResult hit=mc().objectMouseOver;if(hit==null||hit.typeOfHit!=RayTraceResult.Type.BLOCK||mc().world==null)return;
-        BlockPos p=hit.getBlockPos();TileEntity t=mc().world.getTileEntity(p);if(!(t instanceof Link.Node))return;
-        Link l=((Link.Node)t).link();IBlockState s=mc().world.getBlockState(p);
-        int slot=Link.hit(s,hit.hitVec.subtract(p.getX(),p.getY(),p.getZ()));
-        if(slot==2){
-            if(l.owner!=null)e.getLeft().add(I18n.format("cogwork_bridge_utilities.logistics.owner")+": "+l.name);
-            if(l.owner==null||l.owner.equals(mc().player.getUniqueID()))e.getLeft().add(I18n.format("cogwork_bridge_utilities.logistics.void.click_to_"+(l.owner==null?"set":"remove")+"_owner"));
-        }else if(slot>=0){
-            e.getLeft().add(I18n.format("cogwork_bridge_utilities.frequency."+slot)+(l.slots[slot].isEmpty()?"":": "+l.slots[slot].getDisplayName()));
-            if(l.owner==null||l.owner.equals(mc().player.getUniqueID()))e.getLeft().add(I18n.format("cogwork_bridge_utilities.frequency."+(l.slots[slot].isEmpty()?"set":"replace")));
+    @SubscribeEvent public static void hover(RenderGameOverlayEvent.Post e){
+        Minecraft mc=mc();
+        if(e.getType()!=RenderGameOverlayEvent.ElementType.ALL || mc.currentScreen!=null || mc.gameSettings.hideGUI
+                || mc.world==null || mc.player==null || mc.player.isSpectator())return;
+        RayTraceResult hit=mc.objectMouseOver;
+        if(hit==null || hit.typeOfHit!=RayTraceResult.Type.BLOCK)return;
+        BlockPos p=hit.getBlockPos();
+        TileEntity t=mc.world.getTileEntity(p);
+        if(!(t instanceof Link.Node))return;
+        Link link=((Link.Node)t).link();
+        IBlockState state=mc.world.getBlockState(p);
+        int slot=Link.hit(state,hit.hitVec.subtract(p.getX(),p.getY(),p.getZ()));
+        int center=e.getResolution().getScaledWidth()/2;
+        if(slot>=0){
+            String label,action;
+            if(slot==2){
+                label=I18n.format(CU.ID+".logistics.owner");
+                action=CU.ID+".logistics.void.click_to_"+(link.owner==null?"set":"remove")+"_owner";
+            }else{
+                label=I18n.format(CU.ID+".frequency."+slot);
+                action=CU.ID+".frequency."+(link.slots[slot].isEmpty()?"set":"replace");
+            }
+            boolean editable=link.owner==null || link.owner.equals(mc.player.getUniqueID());
+            int y=e.getResolution().getScaledHeight()-75-(editable?24:12);
+            mc.ingameGUI.drawCenteredString(mc.fontRenderer,label,center,y,0xFBDC7D);
+            if(editable)mc.ingameGUI.drawCenteredString(mc.fontRenderer,I18n.format(action),center,y+12,0xFFFFFF);
         }
-        if(!(t instanceof Storage)||mc().player.inventory.armorInventory.get(3).getItem()!=AllItems.GOGGLES)return;
+        if(!(t instanceof Storage)||mc.player.inventory.armorInventory.get(3).getItem()!=AllItems.GOGGLES)return;
         Channels.Channel c=((Storage)t).channel();
-        if(s.getBlock() instanceof Device.Tank){FluidStack f=c.tank.getFluid();e.getLeft().add((f==null?"":f.getLocalizedName()+" ")+c.tank.getFluidAmount()+" / "+c.tank.getCapacity()+" mB");}
-        else if(!(s.getBlock() instanceof Device.Chest)){
-            e.getLeft().add(I18n.format("cogwork_bridge_utilities.tooltip.void_battery.header"));
-            e.getLeft().add(I18n.format("cogwork_bridge_utilities.tooltip.void_battery.energy")+": "+c.cell.getEnergyStored()+" / 32000 FE");
+        java.util.List<String> lines=new java.util.ArrayList<>();
+        if(state.getBlock() instanceof Device.Tank){
+            FluidStack fluid=c.tank.getFluid();
+            lines.add((fluid==null?"":fluid.getLocalizedName()+" ")+c.tank.getFluidAmount()+" / "+c.tank.getCapacity()+" mB");
+        }else if(!(state.getBlock() instanceof Device.Chest)){
+            lines.add(I18n.format(CU.ID+".tooltip.void_battery.header"));
+            lines.add(I18n.format(CU.ID+".tooltip.void_battery.energy")+": "+c.cell.getEnergyStored()+" / 32000 FE");
         }
+        com.cogwork.cogworkbridge.client.CreateOverlayTooltip.draw(lines,e.getResolution(),center+16,
+                e.getResolution().getScaledHeight()/2+16,ItemStack.EMPTY);
     }
     // Two scrolling vanilla portal layers, clipped to the recess in each housing.
     static void portal(EnumFacing face,double width,double depth){
