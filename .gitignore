@@ -30,3 +30,4 @@ forge*changelog.txt
 /build/
 /bridge.local.properties
 /.ci-deps/
+/README.md
