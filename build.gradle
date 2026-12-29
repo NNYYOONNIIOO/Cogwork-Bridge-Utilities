@@ -33,5 +33,5 @@ dependencies {
  implementation files(new File(bridge,'build/sourcesSets/main'))
 }
 tasks.withType(JavaCompile) { options.encoding='UTF-8' }
-jar { from 'LICENSE','CREDITS.txt' }
+jar { from 'LICENSE' }
 jar.finalizedBy('reobfJar')
