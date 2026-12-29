@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/scaffold/block_horizontal",
+  "textures": {
+    "top": "cogwork_bridge_utilities:block/scaffold/void_steel_funnel_frame",
+    "inside": "cogwork_bridge_utilities:block/scaffold/void_steel_scaffold_inside",
+    "side": "cogwork_bridge_utilities:block/scaffold/void_steel_scaffold",
+    "casing": "cogwork_bridge_utilities:block/void_casing",
+    "particle": "cogwork_bridge_utilities:block/scaffold/void_steel_scaffold"
+  }
+}

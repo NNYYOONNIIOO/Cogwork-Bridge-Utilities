@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "cogwork_bridge_utilities:void_motor/block_vertical",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "cogwork_bridge_utilities:void_motor/block_vertical"
+    },
+    "facing=north": {
+      "model": "cogwork_bridge_utilities:void_motor/block",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "cogwork_bridge_utilities:void_motor/block"
+    },
+    "facing=west": {
+      "model": "cogwork_bridge_utilities:void_motor/block",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "cogwork_bridge_utilities:void_motor/block",
+      "y": 270
+    }
+  }
+}

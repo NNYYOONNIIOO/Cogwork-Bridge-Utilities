@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "cogwork_bridge_utilities:void_steel_block"
+    }
+  }
+}

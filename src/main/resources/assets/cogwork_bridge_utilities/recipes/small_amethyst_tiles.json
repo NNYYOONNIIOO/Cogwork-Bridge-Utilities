@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "cogwork_bridge_utilities:amethyst_tiles"
+    }
+  ],
+  "result": {
+    "item": "cogwork_bridge_utilities:small_amethyst_tiles"
+  }
+}

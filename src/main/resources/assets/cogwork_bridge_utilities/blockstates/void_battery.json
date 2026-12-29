@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cogwork_bridge_utilities:void_battery/block"
+    },
+    "facing=east": {
+      "model": "cogwork_bridge_utilities:void_battery/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cogwork_bridge_utilities:void_battery/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cogwork_bridge_utilities:void_battery/block",
+      "y": 270
+    }
+  }
+}

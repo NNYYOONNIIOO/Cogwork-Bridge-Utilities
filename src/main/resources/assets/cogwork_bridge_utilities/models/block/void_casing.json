@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "cogwork_bridge_utilities:block/void_casing"
+  }
+}

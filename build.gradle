@@ -1,0 +1,37 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        // The 2864 MDK uses the ForgeGradle 3 userdev3 pipeline. Pin the version.
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+version='0.1.0'
+group='cu'
+archivesBaseName='cogwork-bridge-utilities-1.12.2'
+sourceCompatibility=targetCompatibility='1.8'
+minecraft {
+ mappings channel:'stable', version:'39-1.12'
+ runs { client { workingDirectory project.file('run/client'); property 'fml.coreMods.load','com.cogwork.cogworkbridge.core.CogworkBridgeCore' } }
+}
+repositories { maven { url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } } }
+def local = new Properties()
+if (file('bridge.local.properties').exists()) {
+    file('bridge.local.properties').withInputStream { local.load(it) }
+}
+def bridge = file(findProperty('bridgeDir') ?: local.getProperty('bridgeDir', '../Cogwork-Bridge-Forge'))
+dependencies {
+ minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864'
+ def cachedFFD=fileTree(new File(gradle.gradleUserHomeDir,'caches/modules-2/files-2.1/curse.maven/farmers-future-delight-1637097/9594118_mapped_stable_39-1.12')) { include '**/*.jar' }
+ if (!cachedFFD.empty) compileOnly cachedFFD
+ else compileOnly fg.deobf('curse.maven:farmers-future-delight-1637097:9594118')
+ compileOnly files(new File(bridge,'libs/ponder_legacy-0.3.7-beta-forge.1.jar'))
+ implementation files(new File(bridge,'build/sourcesSets/main'))
+}
+tasks.withType(JavaCompile) { options.encoding='UTF-8' }
+jar { from 'LICENSE','CREDITS.txt' }
+jar.finalizedBy('reobfJar')

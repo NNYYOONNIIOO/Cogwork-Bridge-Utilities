@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cogwork_bridge_utilities:block/bars/void_steel_bars"
+  }
+}

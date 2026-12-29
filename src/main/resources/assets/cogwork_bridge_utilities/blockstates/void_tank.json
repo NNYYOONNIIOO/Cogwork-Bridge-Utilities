@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "closed=false": {
+      "model": "cogwork_bridge_utilities:void_tank/block_window"
+    },
+    "closed=true": {
+      "model": "cogwork_bridge_utilities:void_tank/block_plain"
+    }
+  }
+}

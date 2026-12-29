@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bars/cap",
+  "textures": {
+    "bars": "cogwork_bridge_utilities:block/bars/void_steel_bars",
+    "particle": "cogwork_bridge_utilities:block/bars/void_steel_bars",
+    "edge": "cogwork_bridge_utilities:block/bars/void_steel_bars_edge"
+  }
+}

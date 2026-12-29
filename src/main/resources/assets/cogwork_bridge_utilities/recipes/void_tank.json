@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "item": "cogwork_bridge_utilities:graviton_tube"
+    },
+    "Y": {
+      "item": "cogwork_bridge_utilities:void_casing"
+    },
+    "Z": {
+      "item": "farmers_future_delight:barrel"
+    }
+  },
+  "pattern": [
+    "X",
+    "Z",
+    "Y"
+  ],
+  "result": {
+    "item": "cogwork_bridge_utilities:void_tank"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cogwork_bridge_utilities:void_steel_ladder"
+    },
+    "facing=south": {
+      "model": "cogwork_bridge_utilities:void_steel_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cogwork_bridge_utilities:void_steel_ladder",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "cogwork_bridge_utilities:void_steel_ladder",
+      "y": 90
+    }
+  }
+}

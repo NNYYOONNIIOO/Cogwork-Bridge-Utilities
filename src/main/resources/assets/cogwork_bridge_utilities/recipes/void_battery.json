@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "item": "cogwork_bridge_utilities:graviton_tube"
+    },
+    "Y": {
+      "item": "cogwork_bridge_utilities:void_casing"
+    },
+    "Z": {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetGold"
+    }
+  },
+  "pattern": [
+    " X ",
+    "ZYZ",
+    " W "
+  ],
+  "result": {
+    "item": "cogwork_bridge_utilities:void_battery"
+  }
+}

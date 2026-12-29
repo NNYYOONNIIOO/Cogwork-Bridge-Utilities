@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "item": "cogwork_bridge_utilities:graviton_tube"
+    },
+    "Y": {
+      "item": "cogwork_bridge_utilities:void_casing"
+    },
+    "Z": {
+      "item": "cogworkbridge:shaft"
+    }
+  },
+  "pattern": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "result": {
+    "item": "cogwork_bridge_utilities:void_motor"
+  }
+}
